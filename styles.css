@@ -977,6 +977,202 @@ h5 {
   color: var(--green);
 }
 
+/* ── Pricing ── */
+/* Title followed by a lede: the lede takes over the title's usual bottom margin. */
+.panel-title-snug {
+  margin-bottom: 10px;
+}
+
+.pricing-lede {
+  text-align: center;
+  font-size: 0.9375rem;
+  margin-bottom: 32px;
+}
+
+/* Capped so two plan cards don't stretch into wide, empty slabs on large screens. */
+.pricing {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 28px;
+}
+
+/* 1px thicker border, 1px less padding: same outer size as its neighbour. */
+.plan-featured {
+  border: 2px solid var(--green);
+  padding: 27px;
+}
+
+.plan-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.plan-ico {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green-tint);
+  color: var(--green-dark);
+}
+
+.plan-ico .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.plan h3 {
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.plan-from {
+  margin-top: 22px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.plan-price {
+  margin-top: 2px;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.plan-credits {
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.plan-desc {
+  margin-top: 16px;
+  font-size: 0.90625rem;
+}
+
+.packs {
+  margin-top: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 28px;
+}
+
+.packs-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.pack-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+/* Areas rather than source order, so phones can move the price to the right of the
+   name without changing the markup. */
+.pack {
+  display: grid;
+  grid-template-areas: "name" "price" "credits";
+  /* Rows hug their content, so a taller neighbour doesn't spread this tile's rows apart. */
+  align-content: start;
+  background: var(--panel-2);
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+}
+
+.pack-featured {
+  background: var(--green-tint);
+  border-color: var(--green);
+}
+
+.pack-name {
+  grid-area: name;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pack-featured .pack-name {
+  color: var(--green-dark);
+}
+
+.pack-price {
+  grid-area: price;
+  margin-top: 6px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.pack-credits {
+  grid-area: credits;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.packs-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-2);
+}
+
+.packs-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.90625rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.pricing-note {
+  max-width: 46rem;
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
 /* ── About ── */
 .about {
   display: grid;
@@ -1564,7 +1760,10 @@ zero-md[loading]::before {
 }
 
 /* ── Responsive ── */
-@media (max-width: 1080px) {
+/* The nav has its own breakpoints: with four links the roomy nav needs ~1084px and the
+   compact one ~969px, so it tightens at 1120px and collapses at 1000px, ahead of the
+   layout breakpoints below. */
+@media (max-width: 1120px) {
   /* Tighter nav spacing from here down keeps Agent Login beside Book a Demo. */
   .nav-inner {
     padding: 16px 24px;
@@ -1578,7 +1777,9 @@ zero-md[loading]::before {
   .nav-cta {
     padding: 11px 18px;
   }
+}
 
+@media (max-width: 1080px) {
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -1639,8 +1840,9 @@ zero-md[loading]::before {
   }
 }
 
-@media (max-width: 900px) {
-  /* ── Nav collapses to the hamburger here — below this Agent Login no longer fits ── */
+@media (max-width: 1000px) {
+  /* ── Nav collapses to the hamburger here — below this the four links and both buttons
+     no longer fit ── */
   .nav-links {
     display: none;
     position: absolute;
@@ -1683,7 +1885,9 @@ zero-md[loading]::before {
   .nav-toggle {
     display: block;
   }
+}
 
+@media (max-width: 900px) {
   .hero-inner,
   .props,
   .container,
@@ -1711,6 +1915,15 @@ zero-md[loading]::before {
   .panel {
     margin: 0 16px 16px;
     padding: 32px 24px;
+  }
+
+  /* Three narrow tiles: trim the inset and tracking so "Essential Pack" stays on one line. */
+  .pack {
+    padding: 18px 16px;
+  }
+
+  .pack-name {
+    letter-spacing: 0.08em;
   }
 
   .pdpa,
@@ -1753,6 +1966,108 @@ zero-md[loading]::before {
 
   .founder {
     flex-direction: column;
+  }
+
+  .pricing-lede {
+    margin-bottom: 28px;
+    text-wrap: balance;
+  }
+
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .plan,
+  .packs {
+    padding: 22px;
+  }
+
+  .plan-featured {
+    padding: 21px;
+  }
+
+  .plan-head {
+    gap: 12px;
+  }
+
+  .plan-ico {
+    width: 40px;
+    height: 40px;
+  }
+
+  .plan-ico .ico {
+    width: 20px;
+    height: 20px;
+  }
+
+  .plan h3 {
+    font-size: 1.125rem;
+  }
+
+  .plan-from {
+    margin-top: 18px;
+  }
+
+  .plan-price {
+    font-size: 2.25rem;
+  }
+
+  .plan-credits {
+    margin-top: 12px;
+  }
+
+  .plan-desc {
+    margin-top: 14px;
+    font-size: 0.875rem;
+  }
+
+  .packs {
+    margin-top: 16px;
+  }
+
+  /* One package per row: name and credits on the left, price on the right. */
+  .pack-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .pack {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "name price" "credits price";
+    align-items: center;
+    column-gap: 12px;
+    padding: 13px 14px;
+  }
+
+  .pack-name {
+    font-size: 0.71875rem;
+  }
+
+  .pack-price {
+    margin-top: 0;
+    font-size: 1.5rem;
+  }
+
+  .pack-credits {
+    margin-top: 2px;
+  }
+
+  .packs-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+
+  .packs-note {
+    font-size: 0.875rem;
+  }
+
+  .pricing-note {
+    margin-top: 18px;
   }
 
   /* The columns stay side by side at every width — stacked, the two lanes stop being a
@@ -1829,6 +2144,10 @@ zero-md[loading]::before {
 @media (max-width: 380px) {
   .lane {
     padding: 0 3px;
+  }
+
+  .packs {
+    padding: 18px;
   }
 
   .vs {
