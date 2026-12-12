@@ -977,6 +977,114 @@ h5 {
   color: var(--green);
 }
 
+/* ── Pricing ── */
+/* Kept compact on purpose: intro on the left, both services in one card, the note under it. */
+.pricing {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  column-gap: 36px;
+  align-items: center;
+}
+
+.pricing-title {
+  margin: 10px 0 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Never split "pay-as-you-go" at its hyphens. */
+.pricing-title span {
+  white-space: nowrap;
+}
+
+.pricing-lede {
+  font-size: 0.875rem;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 24px 0;
+}
+
+.plan {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: start;
+  padding: 0 28px;
+}
+
+.plan + .plan {
+  border-left: 1px solid var(--line);
+}
+
+.plan-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green-tint);
+  color: var(--green-dark);
+}
+
+.plan-ico .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.plan h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.plan-desc {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+/* The price block keeps its width; the description wraps instead. */
+.plan-price {
+  display: flex;
+  flex-direction: column;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.plan-from,
+.plan-credits {
+  font-size: 0.8125rem;
+}
+
+.plan-from {
+  font-weight: 600;
+}
+
+.plan-price strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.pricing-note {
+  grid-column: 2;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.78125rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
 /* ── About ── */
 .about {
   display: grid;
@@ -1564,7 +1672,26 @@ zero-md[loading]::before {
 }
 
 /* ── Responsive ── */
-@media (max-width: 1080px) {
+/* Pricing: beside the intro, the service descriptions drop below ~180px wide, so the intro
+   moves above the card. */
+@media (max-width: 1360px) {
+  .pricing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pricing-intro {
+    margin-bottom: 24px;
+  }
+
+  .pricing-note {
+    grid-column: auto;
+  }
+}
+
+/* The nav has its own breakpoints: with four links the roomy nav needs ~1084px and the
+   compact one ~969px, so it tightens at 1120px and collapses at 1000px, ahead of the
+   layout breakpoints below. */
+@media (max-width: 1120px) {
   /* Tighter nav spacing from here down keeps Agent Login beside Book a Demo. */
   .nav-inner {
     padding: 16px 24px;
@@ -1578,7 +1705,9 @@ zero-md[loading]::before {
   .nav-cta {
     padding: 11px 18px;
   }
+}
 
+@media (max-width: 1080px) {
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -1639,8 +1768,9 @@ zero-md[loading]::before {
   }
 }
 
-@media (max-width: 900px) {
-  /* ── Nav collapses to the hamburger here — below this Agent Login no longer fits ── */
+@media (max-width: 1000px) {
+  /* ── Nav collapses to the hamburger here — below this the four links and both buttons
+     no longer fit ── */
   .nav-links {
     display: none;
     position: absolute;
@@ -1684,6 +1814,23 @@ zero-md[loading]::before {
     display: block;
   }
 
+  /* Pricing: the two services stack, split by a rule instead of a column divider. */
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .plan {
+    padding: 22px 24px;
+  }
+
+  .plan + .plan {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 900px) {
   .hero-inner,
   .props,
   .container,
@@ -1753,6 +1900,55 @@ zero-md[loading]::before {
 
   .founder {
     flex-direction: column;
+  }
+
+  /* Only the name sits beside the icon; the description and a one-line price run full width. */
+  .plan {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "ico name" "desc desc" "price price";
+    align-items: center;
+    column-gap: 12px;
+    padding: 20px;
+  }
+
+  .plan-ico {
+    grid-area: ico;
+  }
+
+  .plan-body {
+    display: contents;
+  }
+
+  .plan h3 {
+    grid-area: name;
+  }
+
+  .plan-desc {
+    grid-area: desc;
+    margin-top: 12px;
+  }
+
+  .plan-ico {
+    width: 40px;
+    height: 40px;
+  }
+
+  .plan-ico .ico {
+    width: 20px;
+    height: 20px;
+  }
+
+  .plan-price {
+    grid-area: price;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 6px;
+    margin: 10px 0 0;
+  }
+
+  .plan-price strong {
+    font-size: 1.375rem;
   }
 
   /* The columns stay side by side at every width — stacked, the two lanes stop being a

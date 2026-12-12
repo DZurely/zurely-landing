@@ -35,6 +35,107 @@
       content="KnZhU9oS7JRW6dFBveDSNPJkFyYo-I_Ir42dRd32KKk"
     />
 
+    <!-- Structured data (schema.org): company, site and app -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://zurely.my/#organization",
+            "name": "Zurely",
+            "legalName": "Double D Sdn. Bhd.",
+            "description": "Zurely is a digital tenancy platform for Malaysian property agents, operated by Double D Sdn. Bhd.",
+            "url": "https://zurely.my/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://zurely.my/zurely-logo.png",
+              "width": 1253,
+              "height": 934
+            },
+            "email": "support@zurely.my",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SSM Registration No.",
+              "value": "202501060615 (1662021-V)"
+            },
+            "areaServed": { "@type": "Country", "name": "Malaysia" },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "support@zurely.my",
+              "areaServed": "MY"
+            },
+            "sameAs": [
+              "https://www.facebook.com/zurely.my",
+              "https://www.instagram.com/zurely.my/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://zurely.my/#website",
+            "url": "https://zurely.my/",
+            "name": "Zurely",
+            "description": "Zurely helps Malaysian property agents prepare tenancy agreements, verify identities, collect digital signatures and manage stamping in one place.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://zurely.my/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://zurely.my/#app",
+            "name": "Zurely",
+            "description": "Digital tenancy platform for Malaysian property agents: prepare tenancy agreements, verify identities, collect digital signatures and manage stamping in one place.",
+            "url": "https://zurely.my/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android, iOS, Web browser",
+            "countriesSupported": "MY",
+            "audience": {
+              "@type": "BusinessAudience",
+              "audienceType": "Property agents in Malaysia"
+            },
+            "featureList": [
+              "Prepare and review tenancy agreements before generating them",
+              "Identity verification for landlord and tenant",
+              "Independent digital signing through secure links, with no app required for landlords and tenants",
+              "Managed LHDN stamping workflow: Zurely manages the stamping submission to LHDN, without direct API integration",
+              "Stamping submission for agreements already signed outside Zurely",
+              "Notification when stamp duty is ready for payment",
+              "Stamped tenancy package delivered to the relevant parties"
+            ],
+            "screenshot": "https://zurely.my/zurely-hero.jpeg",
+            "installUrl": [
+              "https://apps.apple.com/my/app/zurely/id6784550183",
+              "https://play.google.com/store/apps/details?id=my.doubled.zurely"
+            ],
+            "sameAs": [
+              "https://apps.apple.com/my/app/zurely/id6784550183",
+              "https://play.google.com/store/apps/details?id=my.doubled.zurely"
+            ],
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Stamping Only",
+                "description": "From RM15.00 (18 credits) per transaction, based on the RM280 Value Pack. Statutory stamp duty is charged separately.",
+                "price": "15.00",
+                "priceCurrency": "MYR",
+                "url": "https://zurely.my/#pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Digital Tenancy Workflow",
+                "description": "From RM23.33 (28 credits) per transaction, based on the RM280 Value Pack. Statutory stamp duty is charged separately.",
+                "price": "23.33",
+                "priceCurrency": "MYR",
+                "url": "https://zurely.my/#pricing"
+              }
+            ],
+            "publisher": { "@id": "https://zurely.my/#organization" },
+            "provider": { "@id": "https://zurely.my/#organization" }
+          }
+        ]
+      }
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -169,6 +270,7 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="/#how-it-works">How It Works</a></li>
           <li><a href="/#why-zurely">Why Zurely</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
           <li><a href="/#about">About Zurely</a></li>
           <li class="nav-links-cta">
             <a class="btn btn-primary" href="/book-a-demo.html">
@@ -436,8 +538,8 @@
               </svg>
               <h3>Stamp</h3>
               <p>
-                Once both parties sign, Zurely handles the stamping process and
-                notifies you when stamp duty is ready for payment.
+                Once both parties sign, Zurely manages the stamping submission
+                to LHDN and notifies you when stamp duty is ready for payment.
               </p>
             </div>
             <figure class="shot shot-wa">
@@ -615,6 +717,62 @@
         </div>
       </section>
 
+      <!-- ── Pricing ── -->
+      <!-- Prices mirror the production credit packages and credit fees; update both together. -->
+      <section class="panel" id="pricing">
+        <div class="pricing">
+          <div class="pricing-intro">
+            <p class="eyebrow">Pricing</p>
+            <h2 class="pricing-title">Simple, <span>pay-as-you-go</span> pricing.</h2>
+            <p class="pricing-lede">Use credits whenever you need Zurely.</p>
+          </div>
+
+          <div class="plans">
+            <article class="plan">
+              <span class="plan-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><use href="#i-stamp" /></svg>
+              </span>
+              <div class="plan-body">
+                <h3>Stamping Only</h3>
+                <p class="plan-desc">
+                  Already have a signed agreement? Let Zurely handle the stamping
+                  submission.
+                </p>
+              </div>
+              <p class="plan-price">
+                <span class="plan-from">From</span>
+                <strong>RM15.00</strong>
+                <span class="plan-credits">(18 credits)</span>
+              </p>
+            </article>
+
+            <article class="plan">
+              <span class="plan-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><use href="#i-doc-check" /></svg>
+              </span>
+              <div class="plan-body">
+                <h3>Digital Tenancy Workflow</h3>
+                <p class="plan-desc">
+                  Identity verification, independent signing and managed stamping
+                  in one place.
+                </p>
+              </div>
+              <p class="plan-price">
+                <span class="plan-from">From</span>
+                <strong>RM23.33</strong>
+                <span class="plan-credits">(28 credits)</span>
+              </p>
+            </article>
+          </div>
+
+          <p class="pricing-note">
+            Credits do not expire. Effective service costs are based on the RM280
+            Value Pack. Statutory stamp duty is charged separately. Mobile in-app
+            pricing may differ.
+          </p>
+        </div>
+      </section>
+
       <!-- ── About Zurely ── -->
       <section class="panel panel-plain" id="about">
         <div class="about">
@@ -692,10 +850,7 @@
         </svg>
         <div class="pdpa-copy">
           <h3>Your information is protected.</h3>
-          <p>
-            We follow strict data protection practices aligned with Malaysia's
-            PDPA requirements.
-          </p>
+          <p>We follow strict data protection practices.</p>
         </div>
         <span class="pdpa-tile" aria-hidden="true">
           <svg class="ico" viewBox="0 0 24 24"><use href="#i-lock" /></svg>
@@ -760,6 +915,7 @@
             <ul>
               <li><a href="/#how-it-works">How It Works</a></li>
               <li><a href="/#why-zurely">Why Zurely</a></li>
+              <li><a href="/#pricing">Pricing</a></li>
             </ul>
           </div>
           <div class="footer-col">
